@@ -1,0 +1,5 @@
+{
+  "name": "Pawsitive Pulse",
+  "description": "A proactive pet health monitoring system that tracks activity, sleep, and behavioral anomalies to provide early detection of health issues.",
+  "requestFramePermissions": []
+}

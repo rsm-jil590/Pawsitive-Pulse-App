@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-brand-bg: #F9FAFB;
+  --color-brand-card: #FFFFFF;
+  --color-brand-accent: #10B981; /* Emerald */
+  --color-brand-sleep: #8B5CF6; /* Violet */
+  --color-brand-activity: #F59E0B; /* Amber */
+  --color-brand-alert: #EF4444; /* Red */
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-zinc-900 font-sans antialiased;
+  }
+}
+
+.glass-card {
+  @apply bg-brand-card border border-zinc-200 rounded-3xl overflow-hidden shadow-sm;
+}
+
+.ring-container {
+  @apply relative flex items-center justify-center;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
