@@ -13,6 +13,7 @@ import { HealthAlertDetail } from './components/HealthAlertDetail';
 import { PoopLog } from './components/PoopLog';
 import { PoopTrendChart } from './components/PoopTrendChart';
 import { AnomalyDashboard } from './components/AnomalyDashboard';
+import { TemperatureTrendChart } from './components/TemperatureTrendChart';
 import { cn } from './lib/utils';
 
 export default function App() {
@@ -212,6 +213,8 @@ export default function App() {
           </div>
         </div>
       </div>
+
+      <TemperatureTrendChart />
 
       <div className="space-y-4">
         <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 px-1">Anomaly Dashboard</h3>
