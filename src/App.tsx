@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Bell, Settings, Share2, Download, Dog, Heart, Zap, Moon, Info, User, BarChart2, AlertTriangle } from 'lucide-react';
+import { Bell, Settings, Share2, Download, Dog, Heart, Zap, Moon, Info, User, BarChart2, AlertTriangle, Cpu, MapPin } from 'lucide-react';
 import { ActivityRings } from './components/ActivityRings';
 import { InsightCard } from './components/InsightCard';
 import { SleepHypnogram } from './components/SleepHypnogram';
@@ -14,19 +14,15 @@ import { PoopLog } from './components/PoopLog';
 import { PoopTrendChart } from './components/PoopTrendChart';
 import { AnomalyDashboard } from './components/AnomalyDashboard';
 import { TemperatureTrendChart } from './components/TemperatureTrendChart';
+import { TrackerMap } from './components/TrackerMap';
+import { NotificationSettings } from './components/NotificationSettings';
 import { cn } from './lib/utils';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
-  const [showNotification, setShowNotification] = useState(false);
   const [viewingAlert, setViewingAlert] = useState(false);
   const [loggingPoop, setLoggingPoop] = useState(false);
-
-  // Simulate a notification after a short delay
-  useEffect(() => {
-    const timer = setTimeout(() => setShowNotification(true), 2000);
-    return () => clearTimeout(timer);
-  }, []);
+  const [viewingMap, setViewingMap] = useState(false);
 
   const renderHome = () => (
     <motion.div 
@@ -38,10 +34,22 @@ export default function App() {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-display font-bold">Max - Activity</h1>
+          <div className="flex items-center gap-2 mb-1">
+            <h1 className="text-3xl font-display font-bold">Max</h1>
+            <div className="flex items-center gap-1.5 px-2 py-1 bg-emerald-50 rounded-full border border-emerald-100">
+              <Cpu size={10} className="text-emerald-500" />
+              <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Attached</span>
+            </div>
+          </div>
           <p className="text-zinc-400 text-sm">Tuesday, March 3</p>
         </div>
         <div className="flex gap-3">
+          <button 
+            onClick={() => setViewingMap(true)}
+            className="p-3 glass-card !rounded-2xl text-zinc-400 hover:text-emerald-500 transition-colors"
+          >
+            <MapPin size={20} />
+          </button>
           <button className="p-3 glass-card !rounded-2xl text-zinc-400 hover:text-zinc-900">
             <User size={20} />
           </button>
@@ -223,6 +231,10 @@ export default function App() {
     </motion.div>
   );
 
+  const renderSettings = () => (
+    <NotificationSettings onBack={() => setActiveTab('home')} />
+  );
+
   return (
     <div className="min-h-screen bg-zinc-950 flex items-center justify-center p-4 sm:p-8 font-sans">
       {/* iPhone Frame */}
@@ -245,46 +257,20 @@ export default function App() {
 
         {/* Scrollable Content Area */}
         <div className="flex-1 overflow-y-auto scrollbar-hide relative px-6 pt-2">
-          {/* Notification Toast - Now absolute to the frame */}
-          <AnimatePresence>
-            {showNotification && (
-              <motion.div
-                initial={{ opacity: 0, y: -100 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -100 }}
-                className="absolute top-4 left-4 right-4 z-[110]"
-                onClick={() => {
-                  setViewingAlert(true);
-                  setShowNotification(false);
-                }}
-              >
-                <div className="bg-red-500 text-white p-4 rounded-2xl shadow-2xl flex items-center gap-4 border border-red-400 cursor-pointer">
-                  <div className="bg-white/20 p-2 rounded-xl">
-                    <AlertTriangle size={20} />
-                  </div>
-                  <div className="flex-1">
-                    <div className="text-xs font-bold uppercase tracking-wider opacity-80">Unusual Activity Detected</div>
-                    <div className="text-sm font-medium">High-frequency scratching (2am - 4am) logged.</div>
-                  </div>
-                  <button onClick={() => setShowNotification(false)} className="text-white/60 hover:text-white">
-                    <Settings size={18} />
-                  </button>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
           <AnimatePresence mode="wait">
             {viewingAlert ? (
               <HealthAlertDetail key="alert-detail" onBack={() => setViewingAlert(false)} />
             ) : loggingPoop ? (
               <PoopLog key="poop-log" onBack={() => setLoggingPoop(false)} />
+            ) : viewingMap ? (
+              <TrackerMap key="tracker-map" onBack={() => setViewingMap(false)} />
             ) : (
               <>
                 {activeTab === 'home' && renderHome()}
                 {activeTab === 'sleep' && renderSleep()}
                 {activeTab === 'activity' && renderActivity()}
                 {activeTab === 'trends' && renderTrends()}
+                {activeTab === 'settings' && renderSettings()}
               </>
             )}
           </AnimatePresence>
